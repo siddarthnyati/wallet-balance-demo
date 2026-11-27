@@ -554,7 +554,7 @@
     else loadFinish('Nothing was shared, so nothing was read');
   }
 
-  // ---------- 11. Brokerage-app preview (a mock phone screen; display only, no wallet calls) ----------
+  // ---------- 11. Brokerage-app preview (a mock phone view; display only, no wallet calls) ----------
   const COIN_NAME = { BTC: 'Bitcoin', ETH: 'Ether', SOL: 'Solana', USDC: 'USD Coin', USDT: 'Tether', USDT0: 'USDT0',
     WETH: 'Wrapped Ether', WBTC: 'Wrapped Bitcoin', LINK: 'Chainlink', ARB: 'Arbitrum', OP: 'Optimism', POL: 'Polygon', AVAX: 'Avalanche' };
   const WRAPPED = { WETH: 'a token that tracks ETH, not ETH itself', WBTC: 'a token that tracks BTC, not BTC itself' };

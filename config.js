@@ -1,10 +1,10 @@
-// Portfolio Move — balance checker: chains, tokens, prices and zerohash listing.
+// Portfolio Move — balance checker: chains, tokens, prices and a custodian's asset listing.
 // Every contract address below comes from the issuer's or chain's own docs (see README),
 // and was checked onchain on 6 Nov 2026: symbol() and decimals() match.
 //
-// zh = what zerohash's public production docs say (US entity, checked 6 Nov 2026):
-//   status "listed"   -> the asset and network appear in docs.zerohash.com production lists
-//   status "unknown"  -> the symbol is listed, but zerohash doesn't publish which contract it means
+// zh = what one custodian's public production docs say (US entity, checked 6 Nov 2026):
+//   status "listed"   -> the asset and network appear in the custodian's public production lists
+//   status "unknown"  -> the symbol is listed, but the custodian doesn't publish which contract it means
 //   status "absent"   -> this asset on this network is not in the production lists
 // "Listed" never means a given Platform has it switched on: each Platform enables
 // provider x asset x network itself.
@@ -40,7 +40,7 @@ window.PM_CONFIG = {
         { symbol: 'USDC', decimals: 6, price: 'usd-coin', address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
           zh: { status: 'listed', symbol: 'USDC.BASE' } },
         { symbol: 'WETH', decimals: 18, price: 'weth', address: '0x4200000000000000000000000000000000000006',
-          zh: { status: 'absent', note: 'zerohash lists ETH on Base, not WETH on Base. Unwrap first.' } },
+          zh: { status: 'absent', note: 'The custodian lists ETH on Base, not WETH on Base. Unwrap first.' } },
       ],
     },
     {
@@ -53,9 +53,9 @@ window.PM_CONFIG = {
         { symbol: 'USDC', decimals: 6, price: 'usd-coin', address: '0xaf88d065e77c8cC2239327C5EDb3A432268e5831',
           zh: { status: 'listed', symbol: 'USDC.ARBITRUM' } },
         { symbol: 'USDT0', decimals: 6, price: 'tether', address: '0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9',
-          zh: { status: 'unknown', symbol: 'USDT.ARBITRUM', note: 'zerohash lists USDT.ARBITRUM but doesn’t publish the contract.' } },
+          zh: { status: 'unknown', symbol: 'USDT.ARBITRUM', note: 'The custodian lists USDT.ARBITRUM but doesn’t publish the contract.' } },
         { symbol: 'WETH', decimals: 18, price: 'weth', address: '0x82aF49447D8a07e3bd95BD0d56f35241523fBab1',
-          zh: { status: 'absent', note: 'zerohash lists ETH on Arbitrum, not WETH on Arbitrum. Unwrap first.' } },
+          zh: { status: 'absent', note: 'The custodian lists ETH on Arbitrum, not WETH on Arbitrum. Unwrap first.' } },
         { symbol: 'ARB', decimals: 18, price: 'arbitrum', address: '0x912CE59144191C1204E64559FE8253a0e49E6548',
           zh: { status: 'listed', symbol: 'ARB.ARBITRUM' } },
       ],
@@ -70,9 +70,9 @@ window.PM_CONFIG = {
         { symbol: 'USDC', decimals: 6, price: 'usd-coin', address: '0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85',
           zh: { status: 'listed', symbol: 'USDC.OPTIMISM' } },
         { symbol: 'USDT0', decimals: 6, price: 'tether', address: '0x01bFF41798a0BcF287b996046Ca68b395DbC1071',
-          zh: { status: 'unknown', symbol: 'USDT.OPTIMISM', note: 'zerohash lists USDT.OPTIMISM but doesn’t publish the contract.' } },
+          zh: { status: 'unknown', symbol: 'USDT.OPTIMISM', note: 'The custodian lists USDT.OPTIMISM but doesn’t publish the contract.' } },
         { symbol: 'WETH', decimals: 18, price: 'weth', address: '0x4200000000000000000000000000000000000006',
-          zh: { status: 'absent', note: 'zerohash lists ETH on OP Mainnet, not WETH. Unwrap first.' } },
+          zh: { status: 'absent', note: 'The custodian lists ETH on OP Mainnet, not WETH. Unwrap first.' } },
         { symbol: 'OP', decimals: 18, price: 'optimism', address: '0x4200000000000000000000000000000000000042',
           zh: { status: 'listed', symbol: 'OP.OPTIMISM' } },
       ],
@@ -82,16 +82,16 @@ window.PM_CONFIG = {
       rpcs: ['https://polygon-bor-rpc.publicnode.com', 'https://polygon.drpc.org', 'https://1rpc.io/matic'],
       explorer: 'https://polygonscan.com',
       native: { symbol: 'POL', decimals: 18, price: 'polygon-ecosystem-token',
-        zh: { status: 'listed', symbol: 'MATIC.POLYGON', note: 'zerohash lists “Polygon (Native)” under the old ticker MATIC.POLYGON.' } },
+        zh: { status: 'listed', symbol: 'MATIC.POLYGON', note: 'The custodian lists “Polygon (Native)” under the old ticker MATIC.POLYGON.' } },
       tokens: [
         { symbol: 'USDC', decimals: 6, price: 'usd-coin', address: '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359',
           zh: { status: 'listed', symbol: 'USDC.POLYGON' } },
         { symbol: 'USDT0', decimals: 6, price: 'tether', address: '0xc2132D05D31c914a87C6611C10748AEb04B58e8F',
-          zh: { status: 'unknown', symbol: 'USDT.POLYGON', note: 'zerohash lists USDT.POLYGON but doesn’t publish the contract.' } },
+          zh: { status: 'unknown', symbol: 'USDT.POLYGON', note: 'The custodian lists USDT.POLYGON but doesn’t publish the contract.' } },
         { symbol: 'WETH', decimals: 18, price: 'weth', address: '0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619',
-          zh: { status: 'unknown', symbol: 'WETH.POLYGON', note: 'zerohash lists WETH.POLYGON but doesn’t publish the contract.' } },
+          zh: { status: 'unknown', symbol: 'WETH.POLYGON', note: 'The custodian lists WETH.POLYGON but doesn’t publish the contract.' } },
         { symbol: 'WBTC', decimals: 8, price: 'wrapped-bitcoin', address: '0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6',
-          zh: { status: 'absent', note: 'zerohash lists WBTC on Ethereum only.' } },
+          zh: { status: 'absent', note: 'The custodian lists WBTC on Ethereum only.' } },
       ],
     },
     {
